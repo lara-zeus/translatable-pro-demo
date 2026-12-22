@@ -6,5 +6,7 @@
         </x-filament::button>
     </form>
 
+    <x-submitted-data :data="$submittedData" />
+
     <x-filament-actions::modals />
 </x-filament-panels::page>
