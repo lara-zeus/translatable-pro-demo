@@ -12,6 +12,11 @@ class Books extends Component
 {
     use WithPagination;
 
+    public function updatingPaginators(mixed $value, string $key): void
+    {
+        abort_if($key !== 'page' || ! is_numeric($value) || (int) $value < 1, 403);
+    }
+
     public function render(): View
     {
         DB::connection()->enableQueryLog();
